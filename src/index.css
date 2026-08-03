@@ -223,3 +223,47 @@ a {
   outline: 2px solid var(--color-amber);
   outline-offset: 3px;
 }
+/* ---- Jarvis hover rings (chatbot logo) ---- */
+
+@keyframes jarvis-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jarvis-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes jarvis-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes jarvis-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.jarvis-float {
+  animation: jarvis-float 3.2s ease-in-out infinite;
+}
+
+.jarvis-ring-outer {
+  animation: jarvis-spin 7s linear infinite;
+}
+
+.jarvis-ring-inner {
+  animation: jarvis-spin-reverse 4.5s linear infinite;
+}
+
+.jarvis-ring-outer,
+.jarvis-ring-inner {
+  transform-origin: 50% 50%;
+}
+
+.jarvis-glow {
+  animation: jarvis-pulse 2.4s ease-in-out infinite;
+}

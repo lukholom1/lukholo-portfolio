@@ -1,4 +1,3 @@
-```js
 import knowledgeBase from "../knowledge-base.js";
 
 const MODEL = "gemini-3.6-flash";
@@ -195,4 +194,3 @@ export async function onRequestPost(context) {
     );
   }
 }
-```

@@ -1,4 +1,3 @@
-```js
 const knowledgeBase = [
   "ABOUT LUKHOLO MABUTO",
   "",
@@ -166,4 +165,3 @@ const knowledgeBase = [
 ].join("\n");
 
 export default knowledgeBase;
-```
