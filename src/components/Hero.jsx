@@ -49,13 +49,11 @@ export default function Hero({ onNavigate }) {
         </p>
 
         <h1 className="font-[var(--font-display)] font-semibold text-4xl sm:text-5xl md:text-7xl leading-[1.05] text-paper max-w-4xl">
-          I take business problems all the way down to working systems.
+          TURNING PROBLEMS INTO SYSTEMS THAT WORK
         </h1>
 
         <p className="mt-6 sm:mt-8 max-w-2xl text-base sm:text-lg text-slate leading-relaxed">
-          Lukholo Mabuto — IT Digital Associate at CAPACITI, Nelson Mandela Bay, South Africa.
-          I map the process, build the software, and when the problem needs it, I solder the
-          board too. Three layers, one throughline: understand it, then make it work.
+          I'm Lukholo Mabuto, a Business Systems IT graduate who enjoys figuring out how things work — then finding better ways to make them work. From business process analysis and IT support to software, AI, and hardware projects, I like working where business needs meet technology.
         </p>
 
         <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
