@@ -182,11 +182,26 @@ export default function Certifications() {
             </div>
 
             <div className="flex-1 min-h-0 bg-ink">
-              <iframe
-                src={activeCert.file}
-                title={activeCert.name}
+              <object
+                data={activeCert.file}
+                type="application/pdf"
                 className="w-full h-full"
-              />
+                aria-label={activeCert.name}
+              >
+                <div className="w-full h-full flex flex-col items-center justify-center gap-4 px-6 text-center">
+                  <p className="font-mono text-xs text-slate">
+                    Your browser can't preview this PDF inline.
+                  </p>
+                  <a
+                    href={activeCert.file}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-xs uppercase tracking-wider bg-copper text-ink px-5 py-2.5 hover:bg-amber transition-colors"
+                  >
+                    Open certificate
+                  </a>
+                </div>
+              </object>
             </div>
 
             <div className="shrink-0 sm:hidden border-t border-slate-dim px-4 py-3">
