@@ -37,8 +37,8 @@ export default function Hero({ onNavigate }) {
         <div className="mb-7">
           <div className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border border-copper">
             <img
-              src="/lukholo.jpg"
-              alt="Lukholo Mabuto"
+              src="avatar.jpg"
+              alt="avatar.jpg"
               className="w-full h-full object-cover"
             />
           </div>
