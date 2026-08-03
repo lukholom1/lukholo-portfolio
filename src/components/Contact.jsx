@@ -1,7 +1,7 @@
 // TODO: replace these with your real links before deploying
-const EMAIL = 'your.email@example.com'
-const LINKEDIN = 'https://linkedin.com/in/your-handle'
-const GITHUB = 'https://github.com/your-handle'
+const EMAIL = 'lukholo.m@icloud.com'
+const LINKEDIN = 'https://www.linkedin.com/in/lukholo-mabuto-only'
+const GITHUB = 'https://github.com/lukholom1'
 
 export default function Contact() {
   return (
