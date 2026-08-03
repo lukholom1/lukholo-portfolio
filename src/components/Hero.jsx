@@ -35,11 +35,11 @@ export default function Hero({ onNavigate }) {
 
         {/* Profile photo */}
         <div className="mb-7">
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-copper p-1 bg-ink-deep shadow-[0_0_20px_rgba(201,123,74,0.15)]">
+          <div className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border border-copper">
             <img
-              src="/profile.jpg"
+              src="/lukholo.jpg"
               alt="Lukholo Mabuto"
-              className="w-full h-full rounded-full object-cover"
+              className="w-full h-full object-cover"
             />
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function Hero({ onNavigate }) {
             ·
           </span>
 
-          <span>Overall Top Achiever, IIE Rosebank</span>
+          <span>Overall Top Achiever, IIE Rosebank Nelson Mandela Bay 2025, Faculty of ICT</span>
 
           <span className="hidden sm:inline text-copper">
             ·
