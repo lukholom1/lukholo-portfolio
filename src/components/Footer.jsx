@@ -9,7 +9,7 @@ export default function Footer() {
         </span>
 
         <span>
-          Built with React &middot; Tailwind &middot; deployed on Cloudflare Pages
+          Built with React &middot; Tailwind &middot;
         </span>
 
       </div>

@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react'
 
 const LINES = [
-  { text: '> INITIALIZING SYSTEM...', delay: 120 },
-  { text: '> LOADING LAYER_01 :: BUSINESS ................ OK', delay: 260 },
-  { text: '> LOADING LAYER_02 :: APPLICATION .............. OK', delay: 220 },
-  { text: '> LOADING LAYER_03 :: HARDWARE ................. OK', delay: 220 },
-  { text: '> MOUNTING STACK ................................ OK', delay: 260 },
-  { text: '> ESTABLISHING CONNECTION ....................... OK', delay: 240 },
-  { text: '', delay: 180 },
-  { text: '> WELCOME. SYSTEMS ONLINE.', delay: 200 },
-  { text: '> LUKHOLO MABUTO', delay: 180 },
+  { text: '> BIOS CHECK ........................ PASS', delay: 230 },
+  { text: '> CPU INITIALIZATION ................ OK', delay: 150 },
+  { text: '> MEMORY TEST ....................... OK', delay: 450 },
+  { text: '> STORAGE MOUNT ..................... OK', delay: 150 },
+  { text: '> NETWORK STACK ..................... ONLINE', delay: 180 },
+  { text: '> FIREWALL .......................... ACTIVE', delay: 160 },
+  { text: '> AUTHENTICATION .................... VERIFIED', delay: 180 },
+  { text: '> LOADING KERNEL .................... OK', delay: 880 },
+  { text: '> LOADING APPLICATION LAYER ......... OK', delay: 180 },
+  { text: '> LOADING SYSTEMS MODULE ............ OK', delay: 180 },
+  { text: '> LOADING HARDWARE MODULE ........... OK', delay: 180 },
+  { text: '> MOUNTING USER PROFILE ............. OK', delay: 220 },
+  { text: '', delay: 160 },
+  { text: '> SYSTEM STATUS: OPERATIONAL', delay: 220 },
+  { text: '> USER: Visitor', delay: 180 },
+  { text: '> SESSION INITIALIZED.', delay: 200 },
 ]
 
 const HOLD_AFTER_MS = 500
