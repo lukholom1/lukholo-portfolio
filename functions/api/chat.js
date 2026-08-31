@@ -1,6 +1,6 @@
 import knowledgeBase from "../knowledge-base.js";
 
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.6 Flash";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
