@@ -3,6 +3,22 @@ import { useEffect, useState } from 'react'
 // Add, remove, or edit certifications here. Each one links to its PDF in
 // /public/certificates — drop a new file there and reference it as file.
 const certifications = [
+  { name: 'IT Support Technician',
+   issuer: 'Alison',
+   date: 'Mar 2026'
+  },
+  { name: 'AI Bootcamp',
+   issuer: 'CAPACITI',
+   date: 'Jun 2026'
+  },
+  { name: 'Google AI Essentials Specialization',
+   issuer: 'Google · Coursera',
+   date: 'May 2026'
+  },
+  { name: 'Workplace Conflict Management',
+   issuer: 'TIPP Academy',
+   date: '2025'
+  },
   {
     name: 'Generative AI: Prompt Engineering Basics',
     issuer: 'IBM · Coursera',
@@ -172,7 +188,7 @@ export default function Certifications() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setActiveCert(null)}
+                  onClick={() => c.file && setActiveCert(c)}
                   aria-label="Close certificate viewer"
                   className="font-mono text-sm text-slate hover:text-amber transition-colors px-2 py-1"
                 >
