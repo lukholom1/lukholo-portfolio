@@ -51,6 +51,9 @@ export default function Hero({ onNavigate }) {
         <h1 className="font-[var(--font-display)] font-semibold text-4xl sm:text-5xl md:text-7xl leading-[1.05] text-paper max-w-4xl">
           TURNING PROBLEMS INTO SYSTEMS THAT WORK
         </h1>
+        <p className="mt-5 font-mono text-xs sm:text-sm text-amber">
+            Now: Technical Support Agent at Axxess
+        </p>
 
         <p className="mt-6 sm:mt-8 max-w-2xl text-base sm:text-lg text-slate leading-relaxed">
           I'm Lukholo Mabuto, a Business Systems IT graduate who enjoys figuring out how things work — then finding better ways to make them work. From business process analysis and IT support to software, AI, and hardware projects, I like working where business needs meet technology.
@@ -58,10 +61,10 @@ export default function Hero({ onNavigate }) {
 
         <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
           <button
-            onClick={() => onNavigate('business')}
+            onClick={() => onNavigate('journey')}
             className="font-mono text-xs sm:text-sm uppercase tracking-wider bg-copper text-ink px-5 sm:px-6 py-3 hover:bg-amber transition-colors"
           >
-            See the stack →
+            Open the origin log →
           </button>
 
           <button
