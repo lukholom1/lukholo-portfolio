@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 const links = [
   { id: 'home', label: 'Home' },
+  { id: 'journey', label: 'Journey' },
   { id: 'business', label: 'Business' },
   { id: 'application', label: 'Application' },
   { id: 'hardware', label: 'Hardware' },
