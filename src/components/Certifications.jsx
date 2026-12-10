@@ -151,7 +151,7 @@ export default function Certifications() {
               </div>
               <p className="mt-2 font-mono text-xs text-slate uppercase tracking-wide">{c.issuer}</p>
               <p className="mt-3 font-mono text-[10px] text-copper opacity-0 group-hover:opacity-100 transition-opacity">
-                View certificate →
+                {c.file ? 'View certificate →' : 'Certificate on request'}
               </p>
             </button>
           ))}
