@@ -9,7 +9,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Chatbot from './components/Chatbot'
 import BootSequence from './components/BootSequence'
-
+import Journey from './components/Journey'
 const businessProjects = [
   {
     name: 'NextWaveIT — WIL Business Analysis',
