@@ -34,6 +34,19 @@ const groups = [
     ],
   },
   {
+  label: 'Networking & Support',
+  items: [
+    'Router Configuration',
+    'Network Troubleshooting',
+    'VoIP Support',
+    'Email Troubleshooting',
+    'MikroTik RouterOS',
+    'Ubiquiti',
+    'Cambium',
+    'TCP/IP, DNS, DHCP',
+  ],
+  },
+  {
     label: 'Languages',
     items: [
       'isiXhosa — Native',
