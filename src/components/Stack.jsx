@@ -62,6 +62,8 @@ const certifications = [
   'Google AI Essentials',
   'Generative AI Prompt Engineering',
   'Python for Data Science',
+  'IT Support Technician (Alison)',
+  'AI Bootcamp (CAPACITI)',
 ]
 
 export default function Stack() {
