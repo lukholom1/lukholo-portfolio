@@ -165,7 +165,9 @@ export default function App() {
             projects={hardwareProjects}
           />
         )
-
+      case 'journey':
+        return <Journey onNavigate={handleNavigate} />
+        
       case 'stack':
         return <Stack />
 
