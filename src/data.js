@@ -47,7 +47,7 @@ export const hops = [
   ['Grade 8', 'A game started it', 'GTA ran on the family PC, but not the way I wanted. I opened the machine up, repasted the CPU and started working out what made computers tick. By Grade 10 I was upgrading RAM and installing graphics cards.'],
   ['High school', 'Satellite dishes and microcontrollers', 'Growing up between Tarkastad and Cradock, I worked on DStv installations, experimented with ESP microcontrollers and designed low-voltage circuits. Computer Applications Technology introduced me to web development and programming.'],
   ['Mar 2023 to May 2024', 'The family business was my first IT department', 'IT Support Assistant at a family general store. I maintained POS systems, troubleshot Windows and Mac computers, looked after connectivity and helped expand a 15-camera CCTV installation.'],
-  ['2023 to 2025', 'BIT Business Systems, with distinction', 'IIE Rosebank. Top student in the Faculty of IT at the NMB campus and invited to the Golden Key International Honour Society. 98% in Programming, 91% and 97% in Business Analysis.'],
+  ['2023 to 2025', 'BIT Business Systems, with distinction', 'Top student in the Faculty of IT at the NMB campus and invited to the Golden Key International Honour Society. 98% in Programming, 91% and 97% in Business Analysis.'],
   ['Jun 2024 to Jan 2025', 'Out in the field', "At Ryan's I worked on DStv and wireless internet equipment: customer premises equipment, cabling, power and antenna alignment."],
   ['Jun to Nov 2025', 'Getting a laundromat off paper', 'My Work Integrated Learning project with a real laundromat in Port Elizabeth, as business analyst and developer. It earned 100%.'],
   ['Jan to Mar 2026', 'Campus Ambassador', 'Represented Rosebank at open days, orientation and registration, helping students in English, isiXhosa and isiZulu.'],
@@ -62,7 +62,7 @@ export const bench = [
 
 export const highlights = [
   'BIT Business Systems, with distinction',
-  'Top student, Faculty of ICT, Rosebank Nelson Mandela Bay 2025',
+  'Top student, Faculty of ICT, Nelson Mandela Bay 2025',
   'Golden Key International Honour Society member',
 ]
 
