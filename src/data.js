@@ -73,7 +73,6 @@ export const organisations = [
 ]
 
 export const photos = [
-  { file: 'graduation.jpg', title: 'Graduation', caption: 'Graduation day. BIT Business Systems, with distinction.', alt: 'Lukholo in cap and gown at his graduation ceremony' },
   { file: 'summit.jpg', title: 'Tech summit', caption: 'At the Nexus Convergence Summit: AI, robotics and innovation.', alt: 'Lukholo standing beside the Nexus summit banner' },
   { file: 'commute.jpg', title: 'CAPACITI days', caption: 'On the way to my work station at CAPACITI.', alt: 'Lukholo taking a mirror photo in a lift' },
 ]
