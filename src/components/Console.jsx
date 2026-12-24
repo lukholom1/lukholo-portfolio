@@ -12,7 +12,7 @@ const nodes = {
 const links = [['net', 'ont'], ['ont', 'rtr'], ['rtr', 'wifi'], ['rtr', 'voip'], ['rtr', 'mail']]
 const chain = ['net', 'ont', 'rtr']
 
-const goto = (id) => document.getElementById(id)?.scrollIntoView()
+const goto = (id) => { window.location.hash = id }
 
 export default function Console() {
   const [fault, setFault] = useState(null)
