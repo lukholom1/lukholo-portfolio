@@ -66,15 +66,14 @@ export const highlights = [
   'Golden Key International Honour Society member',
 ]
 
-// To show a logo, put the official file in public/logos and set its path here.
 export const organisations = [
-  { name: 'Axxess', role: 'Where I work', logo: null },
-  { name: 'CAPACITI', role: 'YES Programme', logo: null },
-  { name: 'Golden Key', role: 'Honour society', logo: null },
+  { name: 'Axxess', role: 'Where I work', logo: '/logos/axxess.png' },
+  { name: 'CAPACITI', role: 'YES Programme', logo: '/logos/capaciti.png', wordmark: true },
+  { name: 'Golden Key', role: 'Honour society', logo: '/logos/golden-key.png' },
 ]
 
 export const photos = [
-  ['graduation.jpg', 'Graduation day', 'Lukholo in cap and gown at his graduation ceremony'],
-  ['summit.jpg', 'At the Nexus Convergence Summit', 'Lukholo standing beside the Nexus summit banner'],
-  ['commute.jpg', 'On the way to work at CAPACITI', 'Lukholo taking a mirror photo in a lift'],
+  { file: 'graduation.jpg', title: 'Graduation', caption: 'Graduation day. BIT Business Systems, with distinction.', alt: 'Lukholo in cap and gown at his graduation ceremony' },
+  { file: 'summit.jpg', title: 'Tech summit', caption: 'At the Nexus Convergence Summit: AI, robotics and innovation.', alt: 'Lukholo standing beside the Nexus summit banner' },
+  { file: 'commute.jpg', title: 'CAPACITI days', caption: 'On the way to my work station at CAPACITI.', alt: 'Lukholo taking a mirror photo in a lift' },
 ]

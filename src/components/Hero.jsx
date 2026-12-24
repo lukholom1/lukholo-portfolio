@@ -21,8 +21,11 @@ export default function Hero() {
         <ul className="orgs">
           {organisations.map((o) => (
             <li key={o.name}>
-              {o.logo ? <img src={o.logo} alt={o.name} /> : <strong>{o.name}</strong>}
-              <span>{o.role}</span>
+              <img src={o.logo} alt={o.wordmark ? o.name : ''} className={o.wordmark ? 'wordmark' : ''} />
+              <div>
+                {!o.wordmark && <strong>{o.name}</strong>}
+                <span>{o.role}</span>
+              </div>
             </li>
           ))}
         </ul>
