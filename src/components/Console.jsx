@@ -51,12 +51,13 @@ export default function Console() {
   }
 
   const commands = {
-    help: () => 'whoami, projects, ping, ipconfig, journey, contact, github, sudo hire, clear',
+    help: () => 'whoami, projects, lab, ping, ipconfig, journey, contact, github, sudo hire, clear',
     whoami: () => 'Lukholo Mabuto. Technical Support Agent at Axxess. BIT Business Systems, with distinction.',
     projects: () => { goto('projects'); return projects.map((p) => p.repo).join('  ') },
     ping: () => 'Reply from lukholo: bytes=32 time<1ms. He is up.',
     ipconfig: () => 'Location: Gqeberha, South Africa. Gateway: ' + EMAIL,
     journey: () => { goto('journey'); return 'Tracing route...' },
+    lab: () => { goto('lab'); return 'Opening the network lab...' },
     contact: () => { goto('contact'); return EMAIL },
     github: () => GITHUB,
     'sudo hire': () => { goto('contact'); return 'Permission granted. Opening contact details.' },

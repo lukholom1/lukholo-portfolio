@@ -3,6 +3,7 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Work from './components/Work'
 import Projects from './components/Projects'
+import Lab from './components/Lab'
 import Journey from './components/Journey'
 import Skills from './components/Skills'
 import Certifications from './components/Certifications'
@@ -10,7 +11,7 @@ import Contact from './components/Contact'
 import Chatbot from './components/Chatbot'
 import { pages } from './pages'
 
-const views = { home: Hero, work: Work, projects: Projects, journey: Journey, skills: Skills, certifications: Certifications, contact: Contact }
+const views = { home: Hero, work: Work, projects: Projects, lab: Lab, journey: Journey, skills: Skills, certifications: Certifications, contact: Contact }
 
 // The page lives in the URL hash, so Back, refresh and shared links all work.
 const fromHash = () => {
