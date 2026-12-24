@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { hops } from '../data'
+import { hops, photos } from '../data'
 
 export default function Journey() {
   const [open, setOpen] = useState(hops.length - 1)
@@ -7,6 +7,14 @@ export default function Journey() {
     <section id="journey" className="block wrap">
       <h2>Traceroute to here</h2>
       <p className="sub">Nine hops from a slow family PC to a support desk. Open any hop.</p>
+      <div className="photos">
+        {photos.map(([file, caption, alt]) => (
+          <figure key={file}>
+            <img src={`/photos/${file}`} alt={alt} width="720" height="1080" />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
       <ol className="trace">
         {hops.map(([when, title, text], i) => (
           <li key={when} className={open === i ? 'open' : ''}>

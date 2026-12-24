@@ -145,3 +145,16 @@ a.unit:hover { border-color: var(--color-copper); }
   .nav ul a { padding-inline: .1rem; font-size: .72rem; }
   .brand { padding-bottom: 0; }
 }
+
+.highlights { margin-top: 1.2rem; display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; }
+.highlights li { display: flex; gap: .6rem; align-items: baseline; }
+.highlights li::before { content: ''; flex: none; width: 9px; height: 9px; background: var(--sun); border-radius: 2px; }
+.orgs { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--color-slate-dim); }
+.orgs strong { display: block; font: 800 1.15rem var(--wide); font-stretch: 115%; }
+.orgs img { height: 34px; width: auto; }
+.orgs span { font-size: .8rem; color: var(--color-slate); }
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.5rem, 2vw, 1.5rem); margin-bottom: 3rem; max-width: 900px; }
+.photos img { width: 100%; height: auto; border-radius: 10px; }
+.photos figcaption { font-size: .85rem; color: var(--color-slate); margin-top: .5rem; line-height: 1.35; }
+.contact p.cv { margin-block: 2rem 0; }
+.contact .cv + .actions { margin-top: 1rem; }

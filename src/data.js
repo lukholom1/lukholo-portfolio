@@ -59,3 +59,22 @@ export const bench = [
   ['Dishwasher retrofit control board', 'An ESP32-S2 board with relay switching, OLED status display, DS18B20 temperature sensing, pause and resume logic and a hardware safety cut-off.'],
   ['PC builds and upgrades', 'Custom builds, component upgrades and low-voltage circuit design, going since high school.'],
 ]
+
+export const highlights = [
+  'BIT Business Systems, with distinction',
+  'Top student, Faculty of ICT, Rosebank Nelson Mandela Bay 2025',
+  'Golden Key International Honour Society member',
+]
+
+// To show a logo, put the official file in public/logos and set its path here.
+export const organisations = [
+  { name: 'Axxess', role: 'Where I work', logo: null },
+  { name: 'CAPACITI', role: 'YES Programme', logo: null },
+  { name: 'Golden Key', role: 'Honour society', logo: null },
+]
+
+export const photos = [
+  ['graduation.jpg', 'Graduation day', 'Lukholo in cap and gown at his graduation ceremony'],
+  ['summit.jpg', 'At the Nexus Convergence Summit', 'Lukholo standing beside the Nexus summit banner'],
+  ['commute.jpg', 'On the way to work at CAPACITI', 'Lukholo taking a mirror photo in a lift'],
+]
