@@ -16,6 +16,7 @@ export default function Hero() {
         </ul>
         <div className="actions">
           <a className="btn" href="#projects">See my projects</a>
+          <a className="btn ghost" href="#lab">Play in the network lab</a>
           <a className="btn ghost" href="#contact">Contact me</a>
         </div>
         <ul className="orgs">
