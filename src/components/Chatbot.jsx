@@ -91,7 +91,7 @@ export default function Chatbot() {
         {
           role: 'model',
           text:
-            'Tars has ran into an error. Please try again in a moment, if the issue presists then...hectic!',
+            'TARS has run into an error. Please try again in a moment. If the issue persists then... hectic!',
         },
       ])
     } finally {
