@@ -91,7 +91,7 @@ export default function Chatbot() {
         {
           role: 'model',
           text:
-            'I’m having trouble connecting to the assistant right now. Please try again in a moment.',
+            'Tars has ran into an error. Please try again in a moment, if the issue presists then...hectic!',
         },
       ])
     } finally {
