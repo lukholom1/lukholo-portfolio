@@ -1,6 +1,7 @@
 import knowledgeBase from "../knowledge-base.js";
 
-const MODEL = "gemini-3.5-flash";
+// Flash-Lite with minimal thinking: quick replies are what matter for a portfolio bot.
+const MODEL = "gemini-3.5-flash-lite";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -154,6 +155,7 @@ export async function onRequestPost(context) {
         contents,
         generationConfig: {
           maxOutputTokens: 1500,
+          thinkingConfig: { thinkingLevel: "MINIMAL" },
         },
       }),
     });
