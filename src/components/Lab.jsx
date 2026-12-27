@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { TYPES, byId, peers, hostConfig, reach } from '../lab/engine'
 import { missions, sandbox, newTicket, ticketGoals, portsFree } from '../lab/missions'
+import { beep, confetti } from '../lab/fx'
 import '../lab/lab.css'
 
 const KEY = 'network-lab-v1'
+const blank = { done: [], xp: 0, tickets: 0, box: null, stars: {}, best: 0, sound: false }
+const SHIFT = 300
+const PATIENCE = 90
 const load = () => {
-  try { return { done: [], xp: 0, tickets: 0, box: null, ...JSON.parse(localStorage.getItem(KEY)) } }
-  catch { return { done: [], xp: 0, tickets: 0, box: null } }
+  try { return { ...blank, ...JSON.parse(localStorage.getItem(KEY)) } }
+  catch { return { ...blank } }
 }
 const ranks = [[0, 'Cable runner'], [150, 'Help desk'], [500, 'Field tech'], [1100, 'Network admin'], [2000, 'Packet wizard']]
 const W = 800, H = 480
@@ -36,6 +40,9 @@ export default function Lab() {
   const [hint, setHint] = useState(false)
   const [packet, setPacket] = useState(null)
   const [solved, setSolved] = useState(false)
+  const [shift, setShift] = useState(null)
+  const [party, setParty] = useState(0)
+  const began = useRef(0)
   const drag = useRef(null)
   const floor = useRef(null)
 
@@ -52,8 +59,10 @@ export default function Lab() {
     return () => clearTimeout(t)
   }, [packet])
 
+  const sound = (kind) => progress.sound && beep(kind)
+
   const mission = mode.kind === 'mission' ? missions[mode.i] : null
-  const goals = mission ? mission.goals : mode.kind === 'ticket' ? ticketGoals : []
+  const goals = mission ? mission.goals : mode.kind === 'ticket' || mode.kind === 'shift' ? ticketGoals : []
   const say = (text, k) => setLog((l) => [{ text, k }, ...l].slice(0, 40))
 
   const start = (next) => {
@@ -63,9 +72,44 @@ export default function Lab() {
       const t = newTicket(progress.tickets)
       fresh = t.net
       next = { ...next, notes: t.notes }
-    } else fresh = progress.box || sandbox()
+    } else if (next.kind === 'shift') fresh = newTicket(-2).net
+    else fresh = progress.box || sandbox()
+    began.current = Date.now()
+    setShift(null); setParty(0)
     setMode(next); setNet(fresh); setSel(null); setWire(null); setLog([]); setHint(false); setPacket(null); setSolved(false); setTarget(''); setTool('move')
   }
+
+  // A fresh broken office for the next caller in a shift.
+  const nextCall = (closed) => {
+    const t = newTicket(closed >= 3 ? 2 : 0)
+    setNet(t.net); setSel(null); setWire(null); setPacket(null); setTarget(''); setTool('move')
+    return { note: t.notes, clues: t.clues, asked: 0, patience: PATIENCE }
+  }
+  const startShift = () => {
+    setLog([]); setSolved(false)
+    setShift({ running: true, left: SHIFT, score: 0, streak: 0, closed: 0, lost: 0, ...nextCall(0) })
+    say('Your shift has started. The phone is ringing.')
+  }
+  const endShift = (s) => {
+    setShift({ ...s, running: false, left: 0 })
+    setProgress((p) => ({ ...p, best: Math.max(p.best, s.score), xp: p.xp + Math.round(s.score / 10) }))
+    say(`Shift over. ${s.closed} closed, ${s.lost} lost, ${s.score} points.`, 'good')
+  }
+  const hangUp = (why) => {
+    sound('bad')
+    say(why, 'bad')
+    setShift((s) => ({ ...s, streak: 0, lost: s.lost + 1, ...nextCall(s.closed) }))
+  }
+
+  useEffect(() => {
+    if (!shift?.running) return
+    const t = setTimeout(() => {
+      if (shift.left <= 1) endShift(shift)
+      else if (shift.patience <= 1) { setShift({ ...shift, left: shift.left - 1 }); hangUp('The caller ran out of patience and hung up.') }
+      else setShift({ ...shift, left: shift.left - 1, patience: shift.patience - 1 })
+    }, 1000)
+    return () => clearTimeout(t)
+  }, [shift]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Every edit goes through here so goals are checked the moment something changes.
   const change = (edit) => {
@@ -73,13 +117,24 @@ export default function Lab() {
     edit(next)
     setNet(next)
     if (mode.kind === 'sandbox') setProgress((p) => ({ ...p, box: next }))
+    if (mode.kind === 'shift') {
+      if (!shift?.running || !goals.every((g) => g.test(next))) return
+      const points = 100 + shift.patience + shift.streak * 25
+      sound('good'); setParty((n) => n + 1)
+      say(`Fixed. +${points} points${shift.streak ? `, streak ×${shift.streak + 1}` : ''}. Next caller.`, 'good')
+      setProgress((p) => ({ ...p, tickets: p.tickets + 1 }))
+      setShift({ ...shift, score: shift.score + points, streak: shift.streak + 1, closed: shift.closed + 1, ...nextCall(shift.closed + 1) })
+      return
+    }
     if (solved || !goals.length || !goals.every((g) => g.test(next))) return
-    setSolved(true)
+    setSolved(true); sound('win'); setParty((n) => n + 1)
     if (mission) {
-      if (progress.done.includes(mission.id)) return say('Solved again.', 'good')
-      const xp = hint ? mission.xp / 2 : mission.xp
-      setProgress((p) => ({ ...p, done: [...p.done, mission.id], xp: p.xp + xp }))
-      say(`Level cleared. +${xp} XP`, 'good')
+      const seconds = Math.round((Date.now() - began.current) / 1000)
+      const stars = hint ? 1 : seconds <= 90 ? 3 : 2
+      const again = progress.done.includes(mission.id)
+      const xp = again ? 0 : hint ? mission.xp / 2 : mission.xp
+      setProgress((p) => ({ ...p, done: again ? p.done : [...p.done, mission.id], xp: p.xp + xp, stars: { ...p.stars, [mission.id]: Math.max(stars, p.stars[mission.id] || 0) } }))
+      say(`Level cleared in ${seconds}s. ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}${xp ? ` +${xp} XP` : ''}`, 'good')
     } else {
       const xp = 60 * mode.notes.length
       setProgress((p) => ({ ...p, tickets: p.tickets + 1, xp: p.xp + xp }))
@@ -143,6 +198,7 @@ export default function Lab() {
     const r = reach(net, sel, target)
     const path = r.ok ? [...r.path, ...r.path.slice(0, -1).reverse()] : r.path || []
     setPacket(path.length > 1 ? { path, step: 0, ok: r.ok } : null)
+    sound(r.ok ? 'good' : 'bad')
     if (!r.ok) return say(`${from.name} ${kind} ${target}: ${r.error}`, 'bad')
     if (kind === 'ping') say(`${from.name}: reply from ${r.ip}, ${r.hops.length} hop${r.hops.length === 1 ? '' : 's'}`, 'good')
     else say(`${from.name} trace to ${target}: ${r.hops.map((h, i) => `${i + 1}. ${h}`).join('  ')}`, 'good')
@@ -163,15 +219,19 @@ export default function Lab() {
         <span>{progress.xp} XP</span>
         <span>{progress.done.length} of {missions.length} levels</span>
         <span>{progress.tickets} tickets closed</span>
-        {(progress.xp > 0 || progress.box) && <button type="button" onClick={() => window.confirm('Erase your lab progress?') && setProgress({ done: [], xp: 0, tickets: 0, box: null })}>Reset progress</button>}
+        <span>Best shift: {progress.best}</span>
+        <label className="check"><input type="checkbox" checked={progress.sound} onChange={(e) => { setProgress((p) => ({ ...p, sound: e.target.checked })); if (e.target.checked) beep('good') }} />Sound</label>
+        {(progress.xp > 0 || progress.box) && <button type="button" onClick={() => window.confirm('Erase your lab progress?') && setProgress({ ...blank })}>Reset progress</button>}
       </div>
 
       <div className="levels">
         {missions.map((m, i) => (
           <button type="button" key={m.id} aria-pressed={mode.kind === 'mission' && mode.i === i} className={progress.done.includes(m.id) ? 'cleared' : ''} onClick={() => start({ kind: 'mission', i })}>
             {i + 1}. {m.title}
+            {progress.stars[m.id] && <em aria-label={`${progress.stars[m.id]} of 3 stars`}> {'★'.repeat(progress.stars[m.id])}</em>}
           </button>
         ))}
+        <button type="button" className="shift-tab" aria-pressed={mode.kind === 'shift'} onClick={() => start({ kind: 'shift' })}>On-call shift</button>
         <button type="button" aria-pressed={mode.kind === 'ticket'} onClick={() => start({ kind: 'ticket' })}>Endless tickets</button>
         <button type="button" aria-pressed={mode.kind === 'sandbox'} onClick={() => start({ kind: 'sandbox' })}>Sandbox</button>
       </div>
@@ -180,21 +240,46 @@ export default function Lab() {
         <div>
           {mission && <p>{mission.brief}</p>}
           {mode.kind === 'ticket' && <><p>The office was working yesterday. Find what broke:</p>{mode.notes.map((t) => <p key={t}>{t}</p>)}</>}
+          {mode.kind === 'shift' && !shift && <p>Five minutes on the phones. Fix each caller's office before their patience runs out. Faster fixes and unbroken streaks score more.</p>}
+          {mode.kind === 'shift' && shift && !shift.running && <p><strong>Shift over: {shift.score} points.</strong> {shift.closed} closed, {shift.lost} lost. {shift.score > 0 && shift.score >= progress.best ? 'That is your best shift.' : `Your best is ${progress.best}.`}</p>}
+          {mode.kind === 'shift' && shift?.running && (
+            <>
+              <div className="hud">
+                <span>Time {Math.floor(shift.left / 60)}:{String(shift.left % 60).padStart(2, '0')}</span>
+                <span>Score {shift.score}</span>
+                <span>Streak {shift.streak}</span>
+              </div>
+              <label className="patience">Caller patience
+                <meter min="0" max={PATIENCE} low="30" high="60" optimum={PATIENCE} value={shift.patience} />
+              </label>
+              {shift.note.map((t) => <p key={t}>{t}</p>)}
+              {shift.clues.slice(0, shift.asked).map((c) => <p key={c} className="clue">Caller: “{c}”</p>)}
+            </>
+          )}
           {mode.kind === 'sandbox' && <p>Your own network. Add anything, it saves in this browser. Public addresses to try: 8.8.8.8 and lukholo.online. Give a router's Internet port 203.0.113.2, mask 255.255.255.252.</p>}
           {hint && mission && <p className="hint">{mission.hint}</p>}
         </div>
-        {goals.length > 0 && (
+        {goals.length > 0 && (mode.kind !== 'shift' || shift?.running) && (
           <ul className="goals">
             {goals.map((g) => { const met = g.test(net); return <li key={g.label} className={met ? 'met' : ''}>{met ? '✓' : '○'} {g.label}</li> })}
           </ul>
         )}
         <div className="brief-actions">
           {mission && !hint && <button type="button" onClick={() => setHint(true)}>Hint (half XP)</button>}
-          {mode.kind !== 'sandbox' && <button type="button" onClick={() => start(mode.kind === 'mission' ? mode : { kind: 'ticket' })}>{mode.kind === 'ticket' ? 'New ticket' : 'Restart level'}</button>}
+          {mode.kind === 'shift' && !shift?.running && <button type="button" className="go" onClick={startShift}>{shift ? 'Start another shift' : 'Start shift'}</button>}
+          {mode.kind === 'shift' && shift?.running && (
+            <>
+              <button type="button" disabled={shift.asked >= shift.clues.length} onClick={() => setShift({ ...shift, asked: shift.asked + 1, patience: Math.max(1, shift.patience - 10) })}>Ask the caller (-10s patience)</button>
+              <button type="button" onClick={() => hangUp('You escalated the ticket. Streak lost.')}>Escalate</button>
+            </>
+          )}
+          {(mode.kind === 'mission' || mode.kind === 'ticket') && <button type="button" onClick={() => start(mode.kind === 'mission' ? mode : { kind: 'ticket' })}>{mode.kind === 'ticket' ? 'New ticket' : 'Restart level'}</button>}
           {mode.kind === 'sandbox' && <button type="button" onClick={() => { setSel(null); change((n) => { n.nodes = []; n.links = [] }) }}>Clear all</button>}
           {solved && mission && mode.i < missions.length - 1 && <button type="button" className="go" onClick={() => start({ kind: 'mission', i: mode.i + 1 })}>Next level</button>}
         </div>
       </div>
+
+      {party > 0 && <div className="confetti" key={party} aria-hidden="true">{confetti.map((style, i) => <i key={i} style={style} />)}</div>}
 
       <div className="tools">
         {[['move', 'Select and move'], ['cable', 'Cable'], ['delete', 'Delete']].map(([id, label]) => (

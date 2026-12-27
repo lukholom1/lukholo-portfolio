@@ -116,29 +116,36 @@ export const ticketGoals = [
 ]
 
 const unplug = (n, id) => { n.links = n.links.filter((l) => !l.includes(id)) }
+const unplugLink = (n, x, y) => { n.links = n.links.filter((l) => !(l.includes(x) && l.includes(y))) }
 export const faults = [
-  ['"Reception has nothing since the cleaners came."', (n) => unplug(n, 'a')],
-  ['"Accounts was setting up their own PC again."', (n) => { byId(n, 'b').gw = '192.168.1.254' }],
-  ['"Someone fiddled with the settings in Accounts."', (n) => { byId(n, 'b').mask = '255.255.255.252' }],
-  ['"Accounts drops off whenever the phone is on."', (n) => { byId(n, 'b').ip = '192.168.1.101' }],
-  ['"Nobody new can get an address."', (n) => { byId(n, 'r').ifs.s.dhcp = false }],
-  ['"The whole office lost internet after a reboot."', (n) => { byId(n, 'r').routes = [] }],
-  ['"Websites will not open, but the tech says the line is fine."', (n) => { byId(n, 'r').dns = '192.168.1.9'; byId(n, 'b').dns = '192.168.1.9' }],
-  ['"Calls stopped working this morning."', (n) => { byId(n, 'p').gw = '192.168.3.1' }],
-  ['"The provider swapped our router config."', (n) => { byId(n, 'r').ifs.i.ip = '203.0.113.9' }],
+  ['"Reception has nothing since the cleaners came."', (n) => unplug(n, 'a'), 'No lights at all where the cable goes into my computer.'],
+  ['"Accounts was setting up their own PC again."', (n) => { byId(n, 'b').gw = '192.168.1.254' }, 'I can print to the desk next to me, but nothing outside the office works.'],
+  ['"Someone fiddled with the settings in Accounts."', (n) => { byId(n, 'b').mask = '255.255.255.252' }, 'I changed the subnet thing. Was I not supposed to?'],
+  ['"Accounts drops off whenever the phone is on."', (n) => { byId(n, 'b').ip = '192.168.1.101' }, 'Windows popped up something about an address conflict.'],
+  ['"Nobody new can get an address."', (n) => { byId(n, 'r').ifs.s.dhcp = false }, 'My computer shows an address starting with 169.254.'],
+  ['"The whole office lost internet after a reboot."', (n) => { byId(n, 'r').routes = [] }, 'The router rebooted. Inside the office is fine, outside is dead.'],
+  ['"Websites will not open, but the tech says the line is fine."', (n) => { byId(n, 'r').dns = '192.168.1.9'; byId(n, 'b').dns = '192.168.1.9' }, 'A tech got 8.8.8.8 to reply, but lukholo.online will not.'],
+  ['"Calls stopped working this morning."', (n) => { byId(n, 'p').gw = '192.168.3.1' }, 'Only the phone system is affected. The PBX settings were touched.'],
+  ['"Nothing works for anyone!"', (n) => unplugLink(n, 'r', 's'), 'The cable between the switch and the router is hanging loose.'],
+  ['"The phone system is completely silent."', (n) => unplug(n, 'p'), 'Someone moved the PBX server to tidy up.'],
+  ['"Reception was set up by hand and now nothing works."', (n) => Object.assign(byId(n, 'a'), { dhcp: false, ip: '192.168.10.5', mask: M24, gw: '192.168.10.1', dns: '8.8.8.8' }), 'My nephew typed in the network settings. Should they be automatic?'],
+  ['"The desk phone says it cannot register."', (n) => Object.assign(byId(n, 'h'), { dhcp: false, ip: '192.168.1.20', mask: M24, gw: '192.168.1.1', dns: '8.8.8.8' }), 'Somebody gave the phone a fixed address, the same as another device.'],
+  ['"The provider swapped our router config."', (n) => { byId(n, 'r').ifs.i.ip = '203.0.113.9' }, 'The provider says our router is not answering on the address they gave us.'],
 ]
 
 export function newTicket(level, random = Math.random) {
   const net = office()
   const pool = [...faults]
   const notes = []
+  const clues = []
   const count = Math.max(0, Math.min(1 + Math.floor(level / 2), 4))
   while (notes.length < count) {
-    const [note, apply] = pool.splice(Math.floor(random() * pool.length), 1)[0]
+    const [note, apply, clue] = pool.splice(Math.floor(random() * pool.length), 1)[0]
     apply(net)
     notes.push(note)
+    clues.push(clue)
   }
-  return { net, notes }
+  return { net, notes, clues }
 }
 
 export const portsFree = (net, node, max) => max - peers(net, node.id).length

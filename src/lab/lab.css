@@ -52,3 +52,14 @@
 .lab-log .good { color: #4be39a; }
 .lab-log .bad { color: #ff8087; }
 @media (prefers-reduced-motion: reduce) { .packet { transition: none; } }
+.levels em { font-style: normal; color: #d99a00; }
+.levels button[aria-pressed="true"] em { color: #ffd65a; }
+.levels .shift-tab { border-color: var(--color-copper); font-weight: 600; }
+.hud { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; font: 700 1.1rem var(--wide); font-variant-numeric: tabular-nums; margin-bottom: .4rem; }
+.patience { display: flex; align-items: center; gap: .6rem; font-size: .85rem; margin-bottom: .5rem; }
+.patience meter { flex: 1; max-width: 260px; height: 14px; }
+.clue { color: var(--color-copper); margin-top: .3rem; }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; width: 9px; height: 14px; animation: fall 1.6s ease-in forwards; opacity: 0; }
+@keyframes fall { 0% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--drift), 80vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }

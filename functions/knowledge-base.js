@@ -127,7 +127,7 @@ const knowledgeBase = [
   "THIS WEBSITE (lukholo.online)",
   "Built with React and Tailwind CSS. The chatbot runs on a Cloudflare function using a Google Gemini model.",
   "Home page: an interactive network where visitors break a device and watch the fault being fixed, plus a working terminal.",
-  "Network Lab page: a network simulator with eight levels, endless troubleshooting tickets and a free sandbox. Covers cabling, subnets, gateways, DHCP, static routes, NAT and DNS.",
+  "Network Lab page: a network simulator with eight levels, a timed five-minute on-call shift, endless troubleshooting tickets and a free sandbox. Covers cabling, subnets, gateways, DHCP, static routes, NAT and DNS.",
   "Other pages: Work, Projects, Journey, Skills, Certificates and Contact.",
   "",
   "HARDWARE PROJECTS",
