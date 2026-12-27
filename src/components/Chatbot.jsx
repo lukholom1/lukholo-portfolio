@@ -156,7 +156,7 @@ export default function Chatbot() {
               >
 
                 <div
-                  className={`max-w-[88%] px-3 py-2.5 text-sm leading-relaxed ${
+                  className={`max-w-[88%] px-3 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words ${
                     message.role === 'user'
                       ? 'bg-copper text-ink'
                       : 'bg-slate-dim/40 text-paper border border-slate-dim'

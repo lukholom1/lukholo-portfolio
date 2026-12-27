@@ -16,6 +16,16 @@ function json(data, status = 200) {
   });
 }
 
+// The chat window shows raw text, so strip any Markdown the model still sends.
+function toPlainText(text) {
+  return text
+    .replace(/^[ \t]*[*+-][ \t]+/gm, "• ")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, "$1: $2")
+    .replace(/^[ \t]*#{1,6}[ \t]*/gm, "")
+    .replace(/[*`]/g, "")
+    .trim();
+}
+
 export async function onRequestOptions() {
   return new Response(null, {
     status: 204,
@@ -114,7 +124,8 @@ export async function onRequestPost(context) {
       "4. Only use the supplied knowledge base.",
       "5. Never claim to be Lukholo.",
       "6. If information is not in the knowledge base, say that the portfolio does not currently provide that information.",
-      "7. Keep answers concise, professional, friendly, and useful.",
+      "7. Keep answers professional, friendly, and useful. Give specific details from the knowledge base, but stay under about 150 words unless asked for more.",
+      "8. Write in plain text only. No Markdown: never use asterisks, hash signs or backticks. For a list, put each item on its own line starting with •.",
       "",
       "KNOWLEDGE BASE:",
       "",
@@ -142,7 +153,7 @@ export async function onRequestPost(context) {
         },
         contents,
         generationConfig: {
-          maxOutputTokens: 500,
+          maxOutputTokens: 1500,
         },
       }),
     });
@@ -163,10 +174,9 @@ export async function onRequestPost(context) {
     const parts =
       data?.candidates?.[0]?.content?.parts || [];
 
-    const reply = parts
-      .map((part) => part.text || "")
-      .join("")
-      .trim();
+    const reply = toPlainText(
+      parts.map((part) => part.text || "").join("")
+    );
 
     if (!reply) {
       return json(
